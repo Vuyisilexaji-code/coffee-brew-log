@@ -1,0 +1,65 @@
+Vee's Coffee Cafe — App Rating (as of 2025-10-22 13:17)
+
+Summary
+- Overall rating: 8.4 / 10 (≈ 8/10)
+- Verdict: Improved stability and money correctness. The Clear button now resets the model without recreating the window, and the model uses precise BigDecimal values while the UI handles formatting. A few UX and project hygiene items remain to reach 9+.
+
+Improved Methods (How this rating is determined)
+- Criteria and weights:
+  1) Functionality completeness (30%)
+     - Features implemented vs. planned core scope; both GUI and console flows; correct pricing and totals; persistence of basic receipt.
+  2) UX and aesthetics (20%)
+     - Clarity of controls, feedback/validation, visual polish, and end-of-flow receipt usefulness.
+  3) Code quality and simplicity (20%)
+     - Separation of concerns, readability, appropriate data types (BigDecimal for money), minimal coupling.
+  4) Tests and reliability (20%)
+     - Breadth and relevance of unit tests, ease of running tests, behavior around edge inputs.
+  5) Build and project hygiene (10%)
+     - Ease of running app/tests, basic storage/IO safety, docs and plan currency.
+- Methodology:
+  - Inspect code and UI flows; verify price rules against enums; confirm storage output.
+  - Prefer objective signals: presence of clear() behavior in model/UI; use of BigDecimal; unit tests around totals; Plan and README-like docs.
+  - Compute weighted average; round final to one decimal for headline while keeping exact math in breakdown.
+
+Criteria, Weights, and Scores (re-rated)
+1) Functionality completeness (30%) — 8.8
+   - GUI and console modes work.
+   - Multi-item orders with size/extras and quantity.
+   - ZAR formatting at UI/storage boundaries; BigDecimal in model.
+   - Clear button now resets model state via Order.clear() without recreating the frame.
+
+2) UX and aesthetics (20%) — 7.8
+   - Simple, understandable controls; decorative header.
+   - Still room: inline validation, clearer disabled states, richer checkout receipt with copy/save.
+
+3) Code quality and simplicity (20%) — 8.3
+   - Small, readable classes; enums for prices/sizes; BigDecimal in model; comments are beginner-friendly.
+   - Further improvements: extract receipt builder; consider small controller to mediate UI/model.
+
+4) Tests and reliability (20%) — 8.5
+   - Unit tests present for unit price, line totals, and order totals.
+   - Could expand for clear()/checkout flows and edge quantities.
+
+5) Build and project hygiene (10%) — 8.0
+   - Maven project; tests run with mvn test; plan updated with timestamp and milestones.
+   - Next: add Maven exec profile and basic CI.
+
+Weighted calculation
+- 0.30×8.8 = 2.64
+- 0.20×7.8 = 1.56
+- 0.20×8.3 = 1.66
+- 0.20×8.5 = 1.70
+- 0.10×8.0 = 0.80
+Total = 8.36 → rounded to 8.4 / 10
+
+Key strengths
+- Two user interfaces (GUI + console) with consistent pricing.
+- BigDecimal used in the model; formatting confined to UI/storage.
+- Clean separation of model classes from UI; simple storage layer with CSV.
+- Unit tests give confidence in core calculations.
+
+Top recommendations to reach 9+/10
+- GUI Checkout: show a detailed receipt dialog and allow copy/save.
+- Add more tests (edge inputs, multi-item variations, and clear/checkout non-GUI helpers).
+- Add Maven exec profile and basic CI.
+- Minor UX polish: inline validation, disabled states for invalid inputs.
