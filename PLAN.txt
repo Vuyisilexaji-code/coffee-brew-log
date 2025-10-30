@@ -1,0 +1,79 @@
+Vee's Coffee Cafe — Project Plan (updated 2025-10-22 13:08)
+
+1. Goal and Scope
+- Build a tiny coffee ordering app that works in two modes:
+  - GUI (Java Swing)
+  - Console (interactive waiter-style prompts)
+- Keep the code very simple and well-commented so beginners can follow.
+- Treat monetary values with precision using BigDecimal in the model; format only at UI/storage boundaries.
+
+2. Features (Current)
+- Choose coffee type: ESPRESSO, LATTE, CAPPUCCINO.
+- Choose size: SMALL, MEDIUM, LARGE (adds a small price increment).
+- Extras: milk (+0.20), sugar (+0.10).
+- Quantity per line item.
+- Build multi-item orders; see a running total formatted in ZAR.
+- GUI shows a decorative Java2D header, input form, item list, and running total.
+- Console mode asks questions and prints a receipt.
+- Storage: append a compact CSV line for each checkout to data/orders.csv.
+- Tests (JUnit 5): unit price, line totals, order totals.
+
+3. Architecture (Simple Overview)
+- model/
+  - CoffeeType (enum): base prices for each coffee.
+  - Size (enum): size price add-ons.
+  - OrderItem (class): represents a line in the order; calculates unit price and line total.
+  - Order (class): holds a list of OrderItem; calculates order total; exposes clear().
+- ui/
+  - CoffeeOrderFrame (Swing JFrame): main window for building an order.
+  - CoffeeImagePanel (JPanel): draws a simple coffee cup and steam in the header.
+- storage/
+  - PurchaseStorage: appends a single-line CSV summary of each order.
+- Main (class): starts the GUI by default, or the console flow with --console.
+- tests/
+  - OrderItemTest, OrderTest (JUnit): validate price calculations.
+
+4. Price Rules (ZAR, quick reference)
+- Base prices (ZAR):
+  - ESPRESSO = 50.50
+  - LATTE = 55.50
+  - CAPPUCCINO = 61.00
+- Size add-ons:
+  - SMALL = +0.00, MEDIUM = +0.50, LARGE = +1.00
+- Extras:
+  - Milk = +0.20, Sugar = +0.10
+- Rounding/formatting policy:
+  - Model: exact BigDecimal arithmetic, no rounding.
+  - UI/Storage: format for display (e.g., NumberFormat for ZAR).
+
+5. How to Run
+- GUI (default): Run com.coffeeorderapp.Main (no args). The Swing window opens.
+- Console: Run com.coffeeorderapp.Main with --console.
+- Tests: Use Maven — mvn -q test.
+- Data file: check or tail data/orders.csv after a checkout.
+
+6. Definition of Done (Current Release)
+- App launches in GUI mode with decorated header; users can add items; running total shown in ZAR.
+- Console mode works and prints a receipt in ZAR.
+- Orders can be saved to CSV via PurchaseStorage.
+- Core unit tests pass.
+
+7. Next Improvements (from rating / backlog)
+- Order.clear(): ensure Clear button resets model state and UI without recreating the frame.
+- GUI Checkout: show a final detailed receipt (multi-line), and allow copy/save.
+- Tests: add more cases (edge quantities, multiple items, and clear/checkout flows where GUI-agnostic).
+- Money correctness: keep BigDecimal in model (already), only format at UI/storage boundaries; verify tests accordingly.
+- Optional: simple persistence to restore last order at startup; add a Maven exec profile for easy runs.
+- UX polish: inline validation messages, clearer disabled states.
+
+8. Milestones
+- M1 (stability): Wire Order.clear() to Clear button; update tests for clear behavior.
+- M2 (checkout UX): Detailed receipt dialog with copy/save; integrate with storage.
+- M3 (hygiene): Add Maven exec profile and basic CI config; expand tests.
+
+9. Maintenance
+- Keep code commented in plain language.
+- Run tests after each change (mvn -q test).
+- Stick to small, incremental changes.
+
+(End of plan)
