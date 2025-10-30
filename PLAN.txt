@@ -18,7 +18,6 @@ Vee's Coffee Cafe — Project Plan (updated 2025-10-22 13:08)
 - Storage: append a compact CSV line for each checkout to data/orders.csv.
 - Tests (JUnit 5): unit price, line totals, order totals.
 
-
 3. Architecture (Simple Overview)
 - model/
   - CoffeeType (enum): base prices for each coffee.
